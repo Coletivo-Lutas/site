@@ -1,0 +1,4 @@
+Contact: mailto:lutaspsol@gmail.com
+Expires: 2027-12-01T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://coletivolutas.com.br/.well-known/security.txt

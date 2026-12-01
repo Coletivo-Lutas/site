@@ -1,0 +1,19 @@
+---
+---
+
+@import "minima";
+
+/* Traduz "subscribe via RSS" para português sem sobrescrever o HTML do tema */
+.rss-subscribe {
+  font-size: 0;
+}
+
+.rss-subscribe::before {
+  content: "Assinar via ";
+  font-size: 15px;
+  color: #828282;
+}
+
+.rss-subscribe a {
+  font-size: 15px;
+}

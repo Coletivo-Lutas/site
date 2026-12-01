@@ -1,0 +1,44 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- =========================================================================
+       POLÍTICA DE SEGURANÇA DE CONTEÚDO (CSP)
+       Bloqueia scripts injetados (XSS), iframes externos e vazamento de dados
+       ========================================================================= -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    base-uri 'self';
+    form-action 'self';
+    object-src 'none';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' https: data:;
+    font-src 'self' data:;
+    connect-src 'self';
+    {% if jekyll.environment == 'production' %}upgrade-insecure-requests;{% endif %}
+  ">
+
+  <!-- =========================================================================
+       PRIVACIDADE E PROTEÇÃO DE NAVEGAÇÃO
+       ========================================================================= -->
+  <!-- Não envia a URL completa do site como referência ao clicar em links externos -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Desativa recursos sensíveis do navegador que um site institucional não usa -->
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+
+  <!-- Impede que navegadores tentem adivinhar o tipo MIME de arquivos -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <!-- =========================================================================
+       SEO, CANONICAL URL E OPEN GRAPH (GERADOS PELO JEKYLL-SEO-TAG)
+       ========================================================================= -->
+  {% seo %}
+
+  <!-- =========================================================================
+       ESTILOS E FEED RSS
+       ========================================================================= -->
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+  {% feed_meta %}
+</head>

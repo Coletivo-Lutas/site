@@ -1,0 +1,83 @@
+title: "Coletivo Lutas"
+email: lutaspsol@gmail.com
+description: "Site institucional do Coletivo Lutas."
+lang: "pt-BR"
+timezone: "America/Recife"
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://coletivolutas.com.br" # the base hostname & protocol for your site, e.g. http://example.com
+theme: minima
+twitter_username: 
+github_username:  Coletivo-Lutas
+
+# Build settings
+theme: minima
+plugins:
+  - jekyll-feed
+
+exclude:
+  - .git/
+  - .github/
+  - .gitignore
+  - .ruby-version
+  - .sass-cache/
+  - .jekyll-cache/
+  - .jekyll-metadata
+  - CNAME
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - vendor/
+  - node_modules/
+
+include:
+  - .well-known
+
+show_drafts: false
+future: false
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+  # Evita execução/interpretação indevida caso haja blocos HTML misturados
+  parse_block_html: false
+
+plugins:
+  - jekyll-seo-tag      # Gera meta tags de SEO e OpenGraph automaticamente
+  - jekyll-sitemap      # Gera o sitemap.xml limpo para buscadores
+  - jekyll-feed         # Gera feed RSS das notas/textos do coletivo
+
+permalink: /:categories/:year/:month/:day/:title/
+
+collections:
+  documentos:
+    output: true
+    permalink: /documentos/:name/
+  notas:
+    output: true
+    permalink: /notas/:year/:month/:title/
+
+# Valores padrão para evitar esquecimento de layouts
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "notas"
+    values:
+      layout: "post"
+
+# ==============================================================================
+# CONFIGURAÇÕES DO TEMA MINIMA (PT-BR)
+# ==============================================================================
+minima:
+  date_format: "%d/%m/%Y"
+
+header_pages:
+  - notas.md
+  - resolucoes.md
+  - privacidade.md
