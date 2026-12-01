@@ -25,7 +25,7 @@ jobs:
 
       - name: Setup Ruby
         # ruby/setup-ruby@v1.207.0
-        uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
         with:
           ruby-version: '3.3' # Versão com suporte ativo de segurança
           bundler-cache: true
