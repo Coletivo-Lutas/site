@@ -3,7 +3,218 @@
 
 @import "minima";
 
-/* Traduz "subscribe via RSS" para português sem sobrescrever o HTML do tema */
+/* ==========================================================================
+   PALETA OFICIAL - COLETIVO LUTAS (MODO CLARO PADRÃO)
+   ========================================================================== */
+:root {
+  --lutas-vermelho: #C81018;
+  --lutas-vermelho-escuro: #960B11;
+  --lutas-vermelho-suave: #FDF2F2;
+  --lutas-fundo: #FFFFFF;
+  --lutas-fundo-suave: #F8F8F8;
+  --lutas-carvao: #262626;
+  --lutas-cinza-texto: #333333;
+  --lutas-cinza-medio: #595959;
+  --lutas-borda: #E2E2E2;
+}
+
+/* ==========================================================================
+   MODO ESCURO AUTOMÁTICO (BASEADO NA PREFERÊNCIA DO SISTEMA DO USUÁRIO)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lutas-vermelho: #F03E46;         /* Vermelho levemente mais claro para alto contraste no escuro */
+    --lutas-vermelho-escuro: #FF6B72;
+    --lutas-vermelho-suave: #2C1618;
+    --lutas-fundo: #121212;
+    --lutas-fundo-suave: #1E1E1E;
+    --lutas-carvao: #F2F2F2;
+    --lutas-cinza-texto: #E0E0E0;
+    --lutas-cinza-medio: #A3A3A3;
+    --lutas-borda: #2E2E2E;
+  }
+}
+
+/* ==========================================================================
+   TIPOGRAFIA E BASE
+   ========================================================================== */
+body {
+  color: var(--lutas-cinza-texto);
+  background-color: var(--lutas-fundo);
+  line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, .post-title, .page-heading {
+  color: var(--lutas-carvao);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  border-bottom: 2px solid var(--lutas-vermelho);
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   CABEÇALHO INSTITUCIONAL E NAVEGAÇÃO
+   ========================================================================== */
+.site-header {
+  border-top: 5px solid var(--lutas-vermelho);
+  border-bottom: 1px solid var(--lutas-borda);
+  background-color: var(--lutas-fundo);
+  min-height: 64px;
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 1.25rem;
+  color: var(--lutas-carvao) !important;
+  line-height: 60px;
+}
+
+.site-title::before {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-image: url("/assets/img/favicon/apple-touch-icon.png");
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.site-nav .page-link {
+  color: var(--lutas-carvao);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.site-nav .page-link:hover {
+  color: var(--lutas-vermelho);
+  text-decoration: none;
+}
+
+/* Ajuste do menu mobile (hambúrguer) do Minima no modo escuro */
+@media screen and (max-width: 600px) {
+  .site-nav {
+    background-color: var(--lutas-fundo-suave);
+    border: 1px solid var(--lutas-borda);
+  }
+  .site-nav .menu-icon > svg {
+    fill: var(--lutas-carvao);
+  }
+}
+
+/* ==========================================================================
+   LINKS, CITAÇÕES, CÓDIGO E LISTAS DE PUBLICAÇÕES
+   ========================================================================== */
+a, a:visited {
+  color: var(--lutas-vermelho);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--lutas-vermelho-escuro);
+  text-decoration: underline;
+}
+
+blockquote {
+  border-left: 4px solid var(--lutas-vermelho);
+  background-color: var(--lutas-vermelho-suave);
+  color: var(--lutas-carvao);
+  padding: 1rem 1.25rem;
+  font-style: normal;
+  border-radius: 0 4px 4px 0;
+}
+
+pre, code {
+  background-color: var(--lutas-fundo-suave);
+  border-color: var(--lutas-borda);
+  color: var(--lutas-cinza-texto);
+}
+
+.lista-publicacoes {
+  list-style: none;
+  margin-left: 0;
+}
+
+.lista-publicacoes li {
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid var(--lutas-vermelho);
+  background-color: var(--lutas-fundo-suave);
+  border-radius: 0 4px 4px 0;
+  transition: background-color 0.15s ease;
+}
+
+.lista-publicacoes li:hover {
+  background-color: var(--lutas-vermelho-suave);
+}
+
+.lista-publicacoes small {
+  color: var(--lutas-cinza-medio);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   DESTAQUE DA PÁGINA INICIAL (HERO INSTITUCIONAL)
+   ========================================================================== */
+.hero-coletivo {
+  text-align: center;
+  padding: 1.5rem 1rem 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--lutas-borda);
+}
+
+.hero-coletivo img {
+  max-width: 170px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Garante leitura perfeita do texto escuro da logo quando o site está em modo escuro */
+@media (prefers-color-scheme: dark) {
+  .hero-coletivo img {
+    background-color: #F5F5F5;
+    padding: 14px 18px;
+    border-radius: 12px;
+  }
+}
+
+.hero-coletivo p {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: var(--lutas-cinza-texto);
+}
+
+/* ==========================================================================
+   RODAPÉ INSTITUCIONAL E RSS
+   ========================================================================== */
+.site-footer {
+  border-top: 3px solid var(--lutas-vermelho);
+  background-color: var(--lutas-fundo-suave);
+  color: var(--lutas-cinza-medio);
+}
+
+.footer-heading {
+  color: var(--lutas-carvao);
+  font-weight: 700;
+}
+
 .rss-subscribe {
   font-size: 0;
 }
@@ -11,7 +222,7 @@
 .rss-subscribe::before {
   content: "Assinar via ";
   font-size: 15px;
-  color: #828282;
+  color: var(--lutas-cinza-medio);
 }
 
 .rss-subscribe a {

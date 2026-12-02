@@ -7,7 +7,7 @@ permalink: /notas/
 Posicionamentos públicos, manifestos e análises de conjuntura do **Coletivo Lutas**.
 
 {% assign notas_ordenadas = site.notas | sort: "date" | reverse %}
-<ul>
+<ul class="lista-publicacoes">
   {% for nota in notas_ordenadas %}
     <li>
       <small>{{ nota.date | date: "%d/%m/%Y" }}</small> —

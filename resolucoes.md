@@ -7,7 +7,7 @@ permalink: /resolucoes/
 Teses, cartas de princípios e resoluções aprovadas nas instâncias do **Coletivo Lutas**.
 
 {% assign docs_ordenados = site.documentos | sort: "date" | reverse %}
-<ul>
+<ul class="lista-publicacoes">
   {% for doc in docs_ordenados %}
     <li>
       <small>{{ doc.date | date: "%d/%m/%Y" }}</small> —
