@@ -8,6 +8,7 @@ url: "https://coletivolutas.com.br" # the base hostname & protocol for your site
 theme: minima
 twitter_username: 
 github_username:  Coletivo-Lutas
+instagram_username: lutaspsol # <-- Coloque apenas o nome de usuário (sem @)
 
 # Build settings
 theme: minima

@@ -6,7 +6,9 @@ title: ""
 <div class="hero-coletivo">
   <img src="{{ '/assets/img/logo-completa.png' | relative_url }}" alt="Logo do Coletivo Lutas">
   <p>Espaço de organização, formação política e intervenção militante. Aqui você acompanha nossas notas públicas, análises de conjuntura, teses e resoluções aprovadas.</p>
+  <p><a href="https://instagram.com/lutaspsol" target="_blank" rel="noopener noreferrer"><strong>Acompanhe o Coletivo Lutas no Instagram →</strong></a></p>
 </div>
+
 
 ## Últimas Notas Políticas
 
