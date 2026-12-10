@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Notas Políticas"
+title: "Notas"
 permalink: /notas/
 ---
 

@@ -10,7 +10,7 @@ title: ""
 </div>
 
 
-## Últimas Notas Políticas
+## Últimas Notas Publicadas
 
 {% assign notas_ordenadas = site.notas | sort: "date" | reverse %}
 {% if notas_ordenadas.size > 0 %}
@@ -23,7 +23,7 @@ title: ""
     </li>
   {% endfor %}
 </ul>
-<p><a href="{{ '/notas/' | relative_url }}"><strong>Ver todas as notas políticas →</strong></a></p>
+<p><a href="{{ '/notas/' | relative_url }}"><strong>Ver todas as notas →</strong></a></p>
 {% else %}
 <p><em>Nenhuma nota publicada até o momento.</em></p>
 {% endif %}
